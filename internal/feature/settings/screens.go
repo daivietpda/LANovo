@@ -192,7 +192,7 @@ func featuresPage() *sharedshell.Page {
 			},
 			{
 				Key:  "features.stremio",
-				Page: func() sharedshell.View { return stremioapp.SettingsPage(stremio.Get()) },
+				Page: func() sharedshell.View { return stremioapp.SettingsPage(stremio.Get(), shell.Get()) },
 			},
 		}
 	}, shell.Get().Push)
