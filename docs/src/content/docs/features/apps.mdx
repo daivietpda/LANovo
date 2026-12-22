@@ -421,6 +421,11 @@ can't decode, and says how many it left out:
 The app reads these from each stream's name, so a stream named wrongly may still fail to play; pick
 the next one. 10-bit HEVC is kept but listed after 8-bit, and 3D releases go last.
 
+**When a stream fails**, or shows no picture within a minute, the app tries the next of up to three
+streams listed after it. An episode played to its end starts the next one, on the same release
+where the addon groups them. A video stopped part-way keeps its place until the display restarts:
+the title page then offers **Resume** and **From the start**, and an episode says how far you got.
+
 **Subtitles**: when a video starts, the app asks your addons that serve subtitles, or Stremio's
 OpenSubtitles addon when none does, and shows a Vietnamese track, else an English one, over the
 picture. Tap the video and press **Subtitles** at the top to pick another track or turn them off;
