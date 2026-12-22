@@ -64,6 +64,7 @@ minutes without a touch; **Photos** stays open.
 | **Plex** | `plex` | Your [Plex](#plex) server's movies and shows, played on the display |
 | **Jellyfin** | `jellyfin` | Your [Jellyfin](#jellyfin) server's movies, shows and music, played on the display |
 | **Twitch** | `twitch` | [Twitch](#twitch) live streams and past broadcasts, with chat |
+| **Stremio** | `stremio` | Movies and series from your [Stremio addons](#stremio), the same addons Nuvio reads, played on the display |
 | **Recipes** | `recipes` | [Recipes](#recipes) from your Mealie server, with a step-by-step cook mode |
 | **Timers** | `timers` | Your [timers](/features/voice/#timers) |
 
@@ -387,6 +388,38 @@ Jellyfin as you watch, so you can pick up in another Jellyfin app.
 
 **Settings** in the bar opens the same page as **Settings → Features → Jellyfin**: the connection
 status, the server address, who's signed in, and **Sign out**.
+
+## Stremio
+
+Browse movies and series from your Stremio addons and play them on the display. These are the same
+addons Stremio and Nuvio read: an addon is a web address ending in `manifest.json`. The app needs
+nothing from Home Assistant.
+
+**Addons**: list them under **Settings → Features → Stremio**, one address per line, in the order to
+ask them. The list starts with Cinemeta, Stremio's own catalog addon, which gives the rows and the
+details of movies and series but nothing to play. Add a stream addon for that. An addon's address
+can carry its own settings, a debrid key among them, so the list stays off Home Assistant and logs
+show only an addon's host. Typing a long address is easier from the display's
+[web page](/use/web/#settings).
+
+**Home** has a row of posters for each catalog your addons offer, and a search box above them that
+asks every addon that searches. Tap a title to open it: a movie has **Play**, a series lists its
+seasons and episodes.
+
+**Play** asks every stream addon at once and lists the streams the display can play, best first,
+each with its height, codec, size and addon. Tap one to play it. The app leaves out what the display
+can't decode, and says how many it left out:
+
+| Left out | Why |
+|---|---|
+| Taller than the display decodes | 4K on most displays; only the ThinkSmart View decodes 2160p |
+| AV1, VP9 | No decoder for them |
+| HDR, Dolby Vision | Not shown right on the panel |
+| DTS, TrueHD audio | No decoder for them |
+| Torrents, Usenet, YouTube, web pages | The display plays http links only; a stream addon set up with a debrid service gives http links |
+
+The app reads these from each stream's name, so a stream named wrongly may still fail to play; pick
+the next one. 10-bit HEVC is kept but listed after 8-bit. Subtitles aren't shown yet.
 
 ## Twitch
 
