@@ -415,6 +415,7 @@ var Get = sync.OnceValue(func() *screens.App {
 
 		VideoLayers: []func(w *gogui.Window, vw, vh int, shown bool) gogui.View{
 			twitchApp.VideoLayer,
+			stremioApp.VideoLayer,
 		},
 		Views: append([]func(shell.View) *screens.Screen{
 			calls.Screen,

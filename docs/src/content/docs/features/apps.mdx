@@ -419,7 +419,12 @@ can't decode, and says how many it left out:
 | Torrents, Usenet, YouTube, web pages | The display plays http links only; a stream addon set up with a debrid service gives http links |
 
 The app reads these from each stream's name, so a stream named wrongly may still fail to play; pick
-the next one. 10-bit HEVC is kept but listed after 8-bit. Subtitles aren't shown yet.
+the next one. 10-bit HEVC is kept but listed after 8-bit, and 3D releases go last.
+
+**Subtitles**: when a video starts, the app asks your addons that serve subtitles, or Stremio's
+OpenSubtitles addon when none does, and shows a Vietnamese track, else an English one, over the
+picture. Tap the video and press **Subtitles** at the top to pick another track or turn them off;
+turning them off holds for the next videos too. SRT and WebVTT files are read; styling is dropped.
 
 ## Twitch
 
