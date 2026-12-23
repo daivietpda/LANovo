@@ -64,6 +64,7 @@ minutes without a touch; **Photos** stays open.
 | **Plex** | `plex` | Your [Plex](#plex) server's movies and shows, played on the display |
 | **Jellyfin** | `jellyfin` | Your [Jellyfin](#jellyfin) server's movies, shows and music, played on the display |
 | **Twitch** | `twitch` | [Twitch](#twitch) live streams and past broadcasts, with chat |
+| **Stremio** | `stremio` | Movies and series from your [Stremio addons](#stremio), the same addons Nuvio reads, played on the display |
 | **Recipes** | `recipes` | [Recipes](#recipes) from your Mealie server, with a step-by-step cook mode |
 | **Timers** | `timers` | Your [timers](/features/voice/#timers) |
 
@@ -387,6 +388,68 @@ Jellyfin as you watch, so you can pick up in another Jellyfin app.
 
 **Settings** in the bar opens the same page as **Settings → Features → Jellyfin**: the connection
 status, the server address, who's signed in, and **Sign out**.
+
+## Stremio
+
+Browse movies and series from your Stremio addons and play them on the display. These are the same
+addons Stremio and Nuvio read: an addon is a web address ending in `manifest.json`. The app needs
+nothing from Home Assistant.
+
+**Addons**: list them under **Settings → Features → Stremio**, one address per line, in the order to
+ask them. The list starts with Cinemeta, Stremio's own catalog addon, which gives the rows and the
+details of movies and series but nothing to play. Add a stream addon for that. An addon's address
+can carry its own settings, a debrid key among them, so the list stays off Home Assistant and logs
+show only an addon's host. Typing a long address is easier from the display's
+[web page](/use/web/#settings).
+
+**Stremio account**: instead of typing addresses, tap **Sign in to Stremio** on the app's home or
+in its settings. The display shows a short code and a QR code; open `link.stremio.com` on a phone
+or computer signed in to Stremio and enter the code. The account's addon list then becomes the
+app's list, in the account's order, and is read again every half hour while the app is open, or
+when you tap **Sync addons**. Add or remove addons in Stremio itself, then sync. Addons that run
+inside Stremio's own app on a computer are left out, since the display can't reach them. **Sign
+out of Stremio** forgets the account and keeps the list as it is. The account key is kept on the
+display, off Home Assistant, and never written to the logs.
+
+**Home** has a row of posters for each catalog your addons offer, and a search box above them that
+asks every addon that searches. Swipe to the end of a row and it loads more, up to 300 titles. A
+catalog with genres has a genre chip beside its name: tap it to narrow the row to one genre. Tap a
+title to open it: a movie has **Play**, a series lists its seasons and episodes.
+
+**Voice**: with Home Assistant Assist, say "open the movie Dune", or "mở phim Dune" in Vietnamese,
+and the app opens that title. It looks first in Continue watching, so a series opens at the season
+you were in, then asks every addon that searches. Add "on Stremio" ("trên Stremio") when another
+app would take the sentence. Turn it off under **Voice triggers → Open a Stremio title**.
+
+**Continue watching** opens the home page with the videos you stopped part-way, the latest first,
+one per series, up to 20, with the episode and the time left. Tap one to open the movie, or the
+series at that episode's season.
+
+**Play** asks every stream addon at once and lists the streams the display can play, best first,
+each with its height, codec, size and addon. Tap one to play it. The app leaves out what the display
+can't decode, and says how many it left out:
+
+| Left out | Why |
+|---|---|
+| Taller than the display decodes | 4K on most displays; only the ThinkSmart View decodes 2160p |
+| AV1, VP9 | No decoder for them |
+| HDR, Dolby Vision | Not shown right on the panel |
+| DTS, TrueHD audio | No decoder for them |
+| Torrents, Usenet, YouTube, web pages | The display plays http links only; a stream addon set up with a debrid service gives http links |
+
+The app reads these from each stream's name, so a stream named wrongly may still fail to play; pick
+the next one. 10-bit HEVC is kept but listed after 8-bit, and 3D releases go last.
+
+**When a stream fails**, or shows no picture within a minute, the app tries the next of up to three
+streams listed after it. An episode played to its end starts the next one, on the same release
+where the addon groups them. A video stopped part-way keeps its place, across restarts too: the title
+page then offers **Resume** and **From the start**, and an episode says how far you got.
+
+**Subtitles**: when a video starts, the app asks your addons that serve subtitles, or Stremio's
+OpenSubtitles addon when none does, and shows a Vietnamese track, else an English one, over the
+picture. Tap the video and press the closed-caption button among the controls to step to the next
+track or turn them off; turning them off holds for the next videos too. SRT and WebVTT files are
+read; styling is dropped.
 
 ## Twitch
 

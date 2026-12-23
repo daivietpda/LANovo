@@ -10,6 +10,7 @@ import (
 	sharedrecipes "github.com/ygelfand/libcountertop/pkg/display/recipes"
 	sharedsettings "github.com/ygelfand/libcountertop/pkg/display/settings"
 	sharedshell "github.com/ygelfand/libcountertop/pkg/display/shell"
+	"github.com/ygelfand/libcountertop/pkg/display/stremioapp"
 	"github.com/ygelfand/libcountertop/pkg/display/twitchapp"
 	"github.com/ygelfand/libcountertop/pkg/say"
 
@@ -32,6 +33,7 @@ import (
 	"github.com/ygelfand/LANovo/internal/feature/sendspin"
 	"github.com/ygelfand/LANovo/internal/feature/sensors"
 	"github.com/ygelfand/LANovo/internal/feature/shell"
+	"github.com/ygelfand/LANovo/internal/feature/stremio"
 	"github.com/ygelfand/LANovo/internal/feature/triggers"
 	"github.com/ygelfand/LANovo/internal/feature/twitch"
 	"github.com/ygelfand/LANovo/internal/feature/volume"
@@ -187,6 +189,10 @@ func featuresPage() *sharedshell.Page {
 			{
 				Key:  "features.iptv",
 				Page: func() sharedshell.View { return iptvapp.SettingsPage(iptv.Get()) },
+			},
+			{
+				Key:  "features.stremio",
+				Page: func() sharedshell.View { return stremioapp.SettingsPage(stremio.Get(), shell.Get()) },
 			},
 		}
 	}, shell.Get().Push)
